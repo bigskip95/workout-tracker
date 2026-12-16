@@ -1,6 +1,6 @@
 {
-  "name": "Comeback Log",
-  "short_name": "Comeback",
+  "name": "Workout Tracker",
+  "short_name": "Workouts",
   "description": "Family workout tracker: lifting, home workouts, running and body weight.",
   "start_url": "./",
   "scope": "./",

@@ -376,7 +376,7 @@ function render() {
 async function doExport() {
   flush();
   const data = JSON.stringify({ app: APP_NAME, exported: today(), bodyWeight: S.bw, runs: S.runs, workouts: allSessions() }, null, 2);
-  const name = 'comeback-log-' + today() + '.json';
+  const name = 'workout-tracker-' + today() + '.json';
   const file = new File([data], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: name }); return 'Shared. Save it to Files to keep a backup.'; }
@@ -391,7 +391,7 @@ async function doExport() {
 function doImport(text) {
   let o;
   try { o = JSON.parse(text); } catch (e) { throw new Error('That file is not valid JSON.'); }
-  if (!o || typeof o !== 'object' || (!Array.isArray(o.workouts) && !Array.isArray(o.bodyWeight) && !Array.isArray(o.runs))) throw new Error('That file is not a Comeback Log export.');
+  if (!o || typeof o !== 'object' || (!Array.isArray(o.workouts) && !Array.isArray(o.bodyWeight) && !Array.isArray(o.runs))) throw new Error('That file is not a workout tracker backup.');
   let nb = 0, nr = 0, nw = 0;
   (o.bodyWeight || []).forEach(e => {
     if (!e || !isDate(e.d) || !(num(e.w) > 0)) return;

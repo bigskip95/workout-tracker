@@ -1,4 +1,4 @@
-# Comeback Log
+# Workout Tracker
 
 A family workout tracker that runs as an app on your phone's home screen. Each person signs in and keeps their own private log of:
 

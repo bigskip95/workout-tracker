@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Comeback Log security rules.
+// Workout Tracker security rules.
 // BEFORE DEPLOYING: replace you@example.com below with the family admin's email, lowercase.
 // It must match OWNER_EMAIL in js/config.js.
 //
