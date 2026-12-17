@@ -1,6 +1,6 @@
 :root {
   --bg:#EDEFF2; --card:#FFFFFF; --ink:#1A222D; --mute:#5E6977; --line:#D6DAE0; --soft:#F5F6F8;
-  --chest:#C23B31; --back:#2B5FAE; --legs:#B07A00; --arms:#2F7D52; --hA:#0F7B8A; --hB:#7A4FB0; --run:#C4570F;
+  --chest:#C23B31; --back:#2B5FAE; --legs:#B07A00; --arms:#2F7D52; --hA:#0F7B8A; --hB:#7A4FB0; --run:#C4570F; --sh:#6B4FB8; --core:#0F7B8A; --full:#B8456A;
   --accent:#1A222D; --onaccent:#FFFFFF; --ok:#2F7D52; --warn:#B4472B;
   --display:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -10,7 +10,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg:#12171E; --card:#1B222B; --ink:#E8ECF1; --mute:#9AA6B4; --line:#2C3541; --soft:#232B36;
-    --chest:#E2574C; --back:#5B8FE0; --legs:#E2B13C; --arms:#4DB07C; --hA:#43B7C7; --hB:#A98BDB; --run:#F08A4B;
+    --chest:#E2574C; --back:#5B8FE0; --legs:#E2B13C; --arms:#4DB07C; --hA:#43B7C7; --hB:#A98BDB; --run:#F08A4B; --sh:#A48BE0; --core:#43B7C7; --full:#E0708F;
     --accent:#E8ECF1; --onaccent:#12171E; --ok:#4DB07C; --warn:#E5805F;
   }
 }
@@ -55,7 +55,7 @@ input[type=date], input[type=number], input[type=text], input[type=email], input
 }
 input.wide { width: 100%; }
 .sum { display: flex; gap: 18px; font-size: 14px; color: var(--mute); }
-.sum b { color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 700; }
+.sum b { color: var(--ink); font-family: var(--display); font-size: 19px; font-weight: 700; }
 .week { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .dots { display: flex; gap: 6px; }
 .dot2 { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); }
@@ -150,5 +150,35 @@ body.gated .wrap, body.gated .tabs, body.gated .timer { display: none; }
 .gatebox .btn.big { width: 100%; flex: none; margin-top: 4px; }
 .links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 14px; }
 .link { background: none; border: 0; padding: 8px 0; color: var(--back); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Today card and week strip */
+.today h2 { font-size: 23px; }
+.week7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.wd { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--mute); font-weight: 600; }
+.wd i { width: 26px; height: 26px; border-radius: 50%; border: 2px dashed transparent; background: var(--soft); }
+.wd.plan i { border-color: var(--mute); }
+.wd.done i { background: var(--ok); border: 2px solid var(--ok); }
+.wd.now span { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.setup { border: 2px solid var(--ink); }
+
+/* Muscle group picker */
+.groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.grp { background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 10px 2px 9px; text-align: center; font-family: var(--display); font-size: min(16px, 3.6vw); font-weight: 700; line-height: 1.1; min-height: 64px; white-space: nowrap; overflow: hidden; letter-spacing: -0.01em; }
+.grp .disc { display: block; width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 5px; border: 4px solid var(--c); background: var(--card); }
+.grp[aria-pressed="true"] { border-color: var(--c); background: var(--soft); }
+
+.exhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.exhead h3 { min-width: 0; }
+.btn.ghost { background: transparent; color: var(--mute); flex: none; }
+
+/* Plan form */
+h3.q { font-size: 18px; margin: 18px 0 8px; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.opt b { font-size: 16px; }
+.opt span { font-size: 13.5px; color: var(--mute); }
+.opt[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); }
+.daypick { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.daypick .chip { padding: 8px 0; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

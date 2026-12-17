@@ -2,10 +2,13 @@
 
 A family workout tracker that runs as an app on your phone's home screen. Each person signs in and keeps their own private log of:
 
-- **Gym days** (Chest, Back, Legs, Arms) and **home days** (bodyweight plus light dumbbells), with sets, reps, weight, rest timer and "last time" suggestions
+- **A plan for each person**: where they work out (full gym, dumbbells at home, or bodyweight only), which program (full body, gym split, home A/B, or pick as you go), and which days. Workouts are built from that, and any exercise can be swapped for another that fits their equipment. Swaps are remembered.
+- **Pick a muscle**: tap Chest, Back, Shoulders, Arms, Legs, Core or Full body for a one-off workout that fits your equipment
+- **A weekly schedule**: today's workout, a Monday-to-Sunday strip of planned and done days, and a catch-up note when you fall behind
+- Sets, reps, weight, rest timer and "last time" suggestions on every exercise
 - **Run/walk** sessions, with a beginner interval timer that beeps at each switch
 - **Body weight** and waist measurements, with trends
-- **Progress** charts per exercise, a weekly 3-session goal with streaks, effort and notes, and an easy-week reminder
+- **Progress** charts per exercise, a weekly goal (one session per planned day) with streaks, effort and notes, and an easy-week reminder
 
 It is a plain static website (HTML, CSS and JavaScript, no build step) hosted free on **GitHub Pages**. **Firebase** provides sign-in and the database, also free. Workouts save on the phone first and sync when there's signal, so it works in a gym with no service.
 
@@ -17,7 +20,7 @@ It is a plain static website (HTML, CSS and JavaScript, no build step) hosted fr
 index.html             page shell
 css/app.css            all styles (light and dark)
 js/config.js           <- the only file you edit to connect Firebase
-js/plan.js             workout programs and run plan (add exercises here)
+js/plan.js             exercise library, workouts, programs and run plan (add exercises here)
 js/app.js              screens and logic
 js/backend.js          Firebase sign-in, family list, cloud storage
 js/store-local.js      device-only storage used when Firebase isn't set up
@@ -138,9 +141,10 @@ Use **Export backup** occasionally to keep a copy of your own.
 
 Everything is plain files, so edit, commit and push. GitHub Pages updates in about a minute.
 
-- **Add or change exercises:** edit `js/plan.js`. Keep each exercise `id` the same once people have logged it, because history is stored by id.
-- **Your home dumbbells:** `QUICK_WEIGHTS` in `js/plan.js`.
-- **Weekly goal:** `GOAL` near the top of `js/app.js`.
+- **Add an exercise:** add a line to `LIB` in `js/plan.js` with its muscle groups (`m`, main one first) and equipment (`eq`: `gym`, `db` or `bw`). It shows up automatically in "Pick a muscle" and as a swap option for anyone whose equipment fits. Earlier entries in a group get picked first. Keep each exercise `id` the same once people have logged it, because history is stored by id.
+- **Add a workout or program:** `WORKOUTS` and `PROGRAMS` in `js/plan.js`. A program lists which equipment settings it suits.
+- **How many exercises a muscle workout has:** `n` on each entry in `GROUPS`.
+- **Dumbbell quick-fill buttons, training days and weekly goal** are set per person in the app (account menu, then **My plan**).
 - **App name:** `APP_NAME` in `js/config.js`, plus `name` and `short_name` in `manifest.webmanifest`.
 
 **After any change, bump `VERSION` in `sw.js`** (for example `v1` to `v2`). Phones pick up the new version the next time the app opens online.
